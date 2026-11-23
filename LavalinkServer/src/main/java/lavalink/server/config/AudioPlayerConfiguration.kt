@@ -164,7 +164,6 @@ class AudioPlayerConfiguration {
         if (sources.isBandcamp) audioPlayerManager.registerSourceManager(BandcampAudioSourceManager())
         if (sources.isTwitch) audioPlayerManager.registerSourceManager(TwitchStreamAudioSourceManager())
         if (sources.isVimeo) audioPlayerManager.registerSourceManager(VimeoAudioSourceManager())
-        if (sources.isLocal) audioPlayerManager.registerSourceManager(LocalAudioSourceManager(mcr))
 
         audioSourceManagers.forEach {
             audioPlayerManager.registerSourceManager(it)
@@ -179,7 +178,7 @@ class AudioPlayerConfiguration {
             am = it.configure(am)
         }
 
-        // This must be loaded last
+        // These must be loaded after sources from plugins
         if (sources.isHttp) {
             val httpAudioSourceManager = HttpAudioSourceManager(mcr)
 
@@ -202,6 +201,7 @@ class AudioPlayerConfiguration {
 
             audioPlayerManager.registerSourceManager(httpAudioSourceManager)
         }
+        if (sources.isLocal) audioPlayerManager.registerSourceManager(LocalAudioSourceManager(mcr))
 
         return am
     }
