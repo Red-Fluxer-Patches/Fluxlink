@@ -257,7 +257,7 @@ version: "3.8"
 
 services:
     lavalink:
-        image: ghcr.io/lavalink-devs/lavalink:3 # pin the image version to Lavalink v3
+        image: ghcr.io/red-fluxer-patches/fluxlink:3 # pin the image version to Lavalink v3
         container_name: lavalink
         restart: unless-stopped
         environment:
